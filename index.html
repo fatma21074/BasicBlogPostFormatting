@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of the Unforgettable Campaign — Bonnie & Clyde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EC;
+    --ink: #1A1410;
+    --red: #C0392B;
+    --warm-mid: #8C7B6E;
+    --warm-light: #E8E0D4;
+    --rule: 1px solid #1A1410;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Masthead */
+  .masthead {
+    border-bottom: var(--rule);
+    padding: 1.1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    z-index: 100;
+  }
+
+  .masthead-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .masthead-logo span { color: var(--red); }
+
+  .masthead-nav {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .masthead-nav a {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .masthead-nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    border-bottom: var(--rule);
+  }
+
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-kicker-line {
+    width: 32px;
+    height: 2px;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  .hero-kicker-text {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    max-width: 14ch;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .hero-dek {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--warm-mid);
+    max-width: 55ch;
+    margin-bottom: 2rem;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 1.5rem;
+    border-top: var(--rule);
+  }
+
+  .byline-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--warm-light);
+  }
+
+  .byline-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .byline-info { display: flex; flex-direction: column; gap: 2px; }
+
+  .byline-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .byline-meta {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+  }
+
+  /* Lead image */
+  .lead-image {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+  }
+
+  .lead-image figure {
+    margin: 0;
+    position: relative;
+  }
+
+  .lead-image img {
+    width: 100%;
+    aspect-ratio: 21/9;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.05) saturate(0.88);
+  }
+
+  .lead-image figcaption {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--warm-mid);
+    padding: 0.6rem 0 0;
+    border-top: 1px solid var(--warm-light);
+    margin-top: 0.5rem;
+  }
+
+  /* Article body */
+  article {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 3rem 0 1rem;
+    padding-top: 2rem;
+    border-top: var(--rule);
+  }
+
+  h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin: 2.5rem 0 0.75rem;
+  }
+
+  p { margin-bottom: 1.5rem; }
+
+  p:last-of-type { margin-bottom: 0; }
+
+  a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Drop cap */
+  .has-dropcap::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 5.2rem;
+    line-height: 0.78;
+    float: left;
+    margin-right: 0.1em;
+    margin-top: 0.08em;
+    color: var(--ink);
+  }
+
+  /* Pull quote */
+  blockquote {
+    margin: 3rem -2rem;
+    padding: 2.5rem 2.5rem 2.5rem 2rem;
+    border-left: 5px solid var(--red);
+    background: var(--warm-light);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  blockquote cite {
+    display: block;
+    font-family: 'Libre Baskerville', serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-top: 1rem;
+  }
+
+  /* Inline images */
+  .inline-img {
+    margin: 2.5rem -3rem;
+  }
+
+  .inline-img figure { margin: 0; }
+
+  .inline-img img {
+    width: 100%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.03) saturate(0.9);
+  }
+
+  .inline-img.half {
+    float: right;
+    width: 52%;
+    margin: 0.5rem -3rem 1.5rem 2rem;
+  }
+
+  .inline-img.half img { aspect-ratio: 4/3; }
+
+  .inline-img figcaption {
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+    color: var(--warm-mid);
+    padding: 0.5rem 0 0;
+    border-top: 1px solid var(--warm-light);
+    margin-top: 0.4rem;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: var(--rule);
+  }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    border: 1px solid var(--warm-mid);
+    padding: 5px 14px;
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .tag:hover { color: var(--red); border-color: var(--red); }
+
+  /* Related */
+  .related-section {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 5rem 2rem;
+  }
+
+  .related-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .related-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2rem;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+  }
+
+  .related-card {
+    background: #2A2420;
+    padding: 1.75rem;
+    text-decoration: none;
+    display: block;
+    transition: background 0.15s;
+  }
+
+  .related-card:hover { background: #352E29; }
+
+  .related-card-kicker {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  .related-card-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: var(--cream);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    border-top: 2px solid var(--red);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin: 0;
+  }
+
+  footer strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* Reading progress */
+  #read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--red);
+    z-index: 999;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  @media (max-width: 680px) {
+    h1 { font-size: 2.2rem; }
+    blockquote { margin: 2rem 0; }
+    .inline-img { margin: 2rem 0; }
+    .inline-img.half { float: none; width: 100%; margin: 2rem 0; }
+    .masthead-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="read-progress"></div>
+
+<!-- Masthead -->
+<header class="masthead">
+  <a href="#" class="masthead-logo">Bonnie <span>&</span> Clyde</a>
+  <nav>
+    <ul class="masthead-nav">
+      <li><a href="#">Work</a></li>
+      <li><a href="#">Journal</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-kicker">
+    <div class="hero-kicker-line"></div>
+    <span class="hero-kicker-text">Craft &amp; Strategy — Issue 14</span>
+  </div>
+  <h1>The Art of the <em>Unforgettable</em> Campaign</h1>
+  <p class="hero-dek">Why the best advertising has always been a little bit criminal — and how breaking the rules is the only rule that matters.</p>
+  <div class="byline">
+    <div class="byline-avatar">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&q=80" alt="Author">
+    </div>
+    <div class="byline-info">
+      <span class="byline-name">Clyde Barrow</span>
+      <span class="byline-meta">Creative Director &nbsp;·&nbsp; May 13, 2026 &nbsp;·&nbsp; 8 min read</span>
+    </div>
+  </div>
+</div>
+
+<!-- Lead image -->
+<div class="lead-image">
+  <figure>
+    <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1200&q=80" alt="A bold advertising campaign billboard in an urban street">
+    <figcaption>A billboard installation for our 2025 Meridian campaign — shot on location, New York. Photo: Studio Archive.</figcaption>
+  </figure>
+</div>
+
+<!-- Article body -->
+<article>
+
+  <p class="has-dropcap">Every great campaign starts with a moment of transgression. Not the kind that lands you in legal — though we've been close — but the quiet, electric refusal to do what's expected. The agencies that shaped culture didn't do it by following the brief to the letter. They did it by finding the letter nobody else thought to write.</p>
+
+  <p>At Bonnie &amp; Clyde, we've built our practice on a single conviction: <a href="#">safe advertising is the most dangerous thing you can do for a brand</a>. Invisible work doesn't just fail to convert — it actively erodes the trust that audiences place in the brands they love.</p>
+
+  <h2>The Myth of the Perfect Brief</h2>
+
+  <p>Most creatives worship the brief. They treat it like scripture — a fixed document that defines what's possible. But in fifteen years of working with brands across fashion, finance, and food, we've learned that the brief is a starting point, not a ceiling.</p>
+
+  <p>The clients who've produced our most celebrated work are the ones who handed us a brief and then said: <em>"Surprise us."</em> Those two words are worth more than twenty pages of brand guidelines.</p>
+
+  <div class="inline-img half">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Creative team at a whiteboard session">
+      <figcaption>Early concept session, Spring '26. The best ideas don't fit on a Post-it.</figcaption>
+    </figure>
+  </div>
+
+  <p>A brief well-written describes the problem. A brief brilliantly ignored reveals the real one. When a luxury retailer came to us wanting "something seasonal" for their winter campaign, we asked them what they were afraid of. The answer — losing relevance to a younger audience — became the entire campaign strategy.</p>
+
+  <p>The result ran 40% above projected engagement. Not because we followed instructions, but because we listened harder than they expected.</p>
+
+  <blockquote>
+    "The difference between advertising and art is permission. We give ourselves permission the client didn't know they were granting."
+    <cite>— Bonnie Parker, Executive Creative Director</cite>
+  </blockquote>
+
+  <h2>Craft as a Competitive Advantage</h2>
+
+  <p>The industry has spent a decade chasing performance metrics at the expense of craft. Click-through rates, conversion funnels, attribution models — all of it useful, none of it sufficient. Numbers tell you what happened. They rarely tell you why people fell in love.</p>
+
+  <h3>Typography that earns its place</h3>
+
+  <p>Type is the first voice a brand uses before it speaks a word. We spend an unreasonable amount of time on it — pulling from type foundries most clients have never heard of, pairing serifs with grotesques in ways that feel instinctively right even when they can't explain why. Readers don't notice great typography. They just trust the brand more without knowing why.</p>
+
+  <div class="inline-img">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=80" alt="Typography details and print layout design">
+      <figcaption>Type specimens from our Alcott identity project. Every weight pulled from a single-cut foundry, 1967.</figcaption>
+    </figure>
+  </div>
+
+  <h3>The image that does the talking</h3>
+
+  <p>We've never believed in stock photography for anything that matters. Real images — shot with intention, lit with conviction — carry an emotional residue that audiences sense even when they can't articulate it. Campaigns built on authentic imagery consistently outperform their stock counterparts, not by a little, but dramatically.</p>
+
+  <p>Our production philosophy is simple: the image must earn the right to exist on the page. If it doesn't say something the headline can't, cut it.</p>
+
+  <h2>What Comes After the Idea</h2>
+
+  <p>The idea is the easiest part — and we say that knowing how hard ideas are. What's genuinely difficult is execution at the level the idea deserves. Most campaigns die in the gap between conceiving and delivering. Compromise creeps in: the client's legal team, the production budget, the timeline, the vendor who can't match the Pantone.</p>
+
+  <p>We've built our studio to fight for the idea at every stage. That means difficult conversations, recut budgets, and occasional standoffs in conference rooms. It also means campaigns that are still being referenced five years after they ran.</p>
+
+  <p>The brands that trust us know this going in. The ones that don't — well, they usually come back.</p>
+
+  <div class="tags">
+    <a class="tag" href="#">Strategy</a>
+    <a class="tag" href="#">Creative Direction</a>
+    <a class="tag" href="#">Brand</a>
+    <a class="tag" href="#">Craft</a>
+    <a class="tag" href="#">Advertising</a>
+  </div>
+
+</article>
+
+<!-- Related -->
+<section class="related-section">
+  <div class="related-inner">
+    <div class="related-heading">More from the Journal</div>
+    <div class="related-grid">
+      <a href="#" class="related-card">
+        <div class="related-card-kicker">Process</div>
+        <div class="related-card-title">Why We Write the Strategy After the Concept</div>
+      </a>
+      <a href="#" class="related-card">
+        <div class="related-card-kicker">Case Study</div>
+        <div class="related-card-title">Alcott Outerwear: Building a Brand from a Single Color</div>
+      </a>
+      <a href="#" class="related-card">
+        <div class="related-card-kicker">Opinion</div>
+        <div class="related-card-title">The Death of the Tagline (and What Comes Next)</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p><strong>Bonnie &amp; Clyde Advertising Studio</strong> &nbsp;·&nbsp; New York &amp; Los Angeles &nbsp;·&nbsp; Est. 2011</p>
+</footer>
+
+<script>
+  const bar = document.getElementById('read-progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+</script>
+
+</body>
+</html>
